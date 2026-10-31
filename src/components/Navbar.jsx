@@ -62,8 +62,8 @@ export default function Navbar() {
               className={`relative h-14 w-14 object-contain md:h-16 md:w-16 ${scrolled ? 'md:h-14 md:w-14' : ''}`}
             />
           </div>
-          <span className="bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-xl font-bold tracking-tight text-transparent dark:from-cyan-300 dark:to-violet-300">
-            CrypticX
+          <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 [text-shadow:0_0_18px_rgba(34,211,238,0.08)]">
+            Cryptic<span className="bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-sky-400 dark:to-violet-400">X</span>
           </span>
         </Link>
 
