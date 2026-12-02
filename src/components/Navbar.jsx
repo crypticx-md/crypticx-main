@@ -41,7 +41,7 @@ export default function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -12, opacity: 0 }}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`sticky top-0 z-50 border-b transition-all duration-500 ${
