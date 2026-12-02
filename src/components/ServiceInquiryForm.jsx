@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FaEnvelope,
   FaFileAlt,
@@ -12,6 +12,8 @@ import { SERVICE_INQUIRY_EMAIL } from '../data/services';
 
 function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
   const [selectedFile, setSelectedFile] = useState('');
+  const [origin, setOrigin] = useState('https://www.crypticx.io');
+  useEffect(() => { setOrigin(window.location.origin); }, []);
 
   return (
     <form
@@ -40,7 +42,7 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
       <input
         type="hidden"
         name="_next"
-        value={`${window.location.origin}/services/${serviceSlug}?submitted=true`}
+        value={`${origin}/services/${serviceSlug}?submitted=true`}
       />
 
       <div className="relative">
