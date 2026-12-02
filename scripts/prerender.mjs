@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
-import { render, routes } from '../dist-server/entry-server.js';
+import { render, routes } from '../dist-server/entry-server.mjs';
 
 const template = await readFile('dist/index.html', 'utf8');
 const marker = '<div id="app"></div>';
