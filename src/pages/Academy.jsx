@@ -8,7 +8,7 @@ export default function Academy() {
     <div className="min-h-[calc(100vh-12rem)] px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
           className="glass-panel relative overflow-hidden p-10 md:p-14"
