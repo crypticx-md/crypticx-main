@@ -8,6 +8,9 @@ function ServiceInquiry() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
   const service = getServiceBySlug(slug);
+  if (slug === 'blockchain-web3-solutions') {
+    return <Navigate to="/services/blockchain-development" replace />;
+  }
   const submitted = searchParams.get('submitted') === 'true';
 
   if (!service) {
