@@ -13,10 +13,10 @@ import About from './pages/About';
 import OurProjects from './pages/OurProjects';
 import Contact from './pages/Contact';
 
-function App() {
+function App({ RouterComponent = Router, routerProps = {} } = {}) {
   return (
     <ThemeProvider>
-      <Router>
+      <RouterComponent {...routerProps}>
         <div className="app-surface relative flex min-h-screen flex-col overflow-x-hidden">
           <div
             className="pointer-events-none fixed inset-0 -z-10"
@@ -42,7 +42,7 @@ function App() {
           <EmailButton />
           <Footer />
         </div>
-      </Router>
+      </RouterComponent>
     </ThemeProvider>
   );
 }
