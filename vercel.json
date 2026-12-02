@@ -1,8 +1,63 @@
 {
+  "redirects": [
+    {
+      "source": "/services/blockchain-web3-solutions",
+      "destination": "/services/blockchain-development",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/trading",
+      "destination": "/trading/index.html"
+    },
+    {
+      "source": "/academy",
+      "destination": "/academy/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services/web-development/index.html"
+    },
+    {
+      "source": "/services/ai-solutions",
+      "destination": "/services/ai-solutions/index.html"
+    },
+    {
+      "source": "/services/mobile-applications",
+      "destination": "/services/mobile-applications/index.html"
+    },
+    {
+      "source": "/services/blockchain-development",
+      "destination": "/services/blockchain-development/index.html"
+    },
+    {
+      "source": "/services/cloud-integration",
+      "destination": "/services/cloud-integration/index.html"
+    },
+    {
+      "source": "/services/ui-ux-design",
+      "destination": "/services/ui-ux-design/index.html"
+    },
+    {
+      "source": "/services/nfts-smart-contracts",
+      "destination": "/services/nfts-smart-contracts/index.html"
     }
   ]
-} 
+}
