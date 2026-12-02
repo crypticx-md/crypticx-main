@@ -3,27 +3,30 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [themeReady, setThemeReady] = useState(false);
 
-    const savedTheme = localStorage.getItem('theme');
-  
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return savedTheme ? savedTheme === 'dark' : prefersDark;
-  });
+  useEffect(() => {
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch {}
+    setIsDarkMode(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+    setThemeReady(true);
+  }, []);
 
   useEffect(() => {
    
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    if (!themeReady) return;
+    try { localStorage.setItem('theme', isDarkMode ? 'dark' : 'light'); } catch {}
   
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, themeReady]);
 
   const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
+    setIsDarkMode(previous => !previous);
   };
 
   return (
