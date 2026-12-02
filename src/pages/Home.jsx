@@ -12,7 +12,7 @@ import {
 } from 'react-icons/fa';
 
 const fadeIn = {
-  initial: { opacity: 0, y: 24 },
+  initial: false,
   animate: { opacity: 1, y: 0 },
 };
 
@@ -144,7 +144,7 @@ function Home() {
               <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
                 <motion.div
                   key={banner.id}
-                  initial={{ opacity: 0, scale: 0.92 }}
+                  initial={false}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6 }}
                   className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md md:h-24 md:w-24"
@@ -162,7 +162,7 @@ function Home() {
                 </motion.h1>
                 <motion.p
                   className="mt-4 max-w-2xl text-lg text-slate-200 md:text-xl"
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 }}
                 >
@@ -170,7 +170,7 @@ function Home() {
                 </motion.p>
                 <motion.div
                   className="mt-10"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25 }}
                 >
@@ -213,7 +213,7 @@ function Home() {
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <motion.div
           className="mb-16 text-center"
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -235,7 +235,7 @@ function Home() {
           {divisions.map((d, i) => (
             <motion.div
               key={d.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
@@ -267,7 +267,7 @@ function Home() {
 
         <motion.div
           className="glass-panel relative mt-20 overflow-hidden p-8 md:p-12"
-          initial={{ opacity: 0, scale: 0.98 }}
+          initial={false}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
@@ -289,7 +289,7 @@ function Home() {
 
         <motion.div
           className="mt-20 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-900 to-slate-800 p-10 text-center dark:border-white/10 dark:from-slate-900 dark:to-violet-950/50"
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
