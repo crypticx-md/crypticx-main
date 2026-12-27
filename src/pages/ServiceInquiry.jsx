@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { FaArrowLeft, FaCheckCircle } from 'react-icons/fa';
 import ServiceInquiryForm from '../components/ServiceInquiryForm';
@@ -7,11 +7,13 @@ import { getServiceBySlug } from '../data/services';
 function ServiceInquiry() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
   const service = getServiceBySlug(slug);
   if (slug === 'blockchain-web3-solutions') {
     return <Navigate to="/services/blockchain-development" replace />;
   }
-  const submitted = searchParams.get('submitted') === 'true';
+  const submitted = hydrated && searchParams.get('submitted') === 'true';
 
   if (!service) {
     return <Navigate to="/services" replace />;
