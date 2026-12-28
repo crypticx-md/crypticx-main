@@ -58,6 +58,22 @@
     {
       "source": "/services/nfts-smart-contracts",
       "destination": "/services/nfts-smart-contracts/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms-and-conditions/index.html"
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/cookie-policy/index.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers/index.html"
     }
   ]
 }

@@ -12,6 +12,7 @@ import Academy from './pages/Academy';
 import About from './pages/About';
 import OurProjects from './pages/OurProjects';
 import Contact from './pages/Contact';
+import { PrivacyPolicy, TermsAndConditions, CookiePolicy, Careers } from './pages/FooterPages';
 
 function App({ RouterComponent = Router, routerProps = {} } = {}) {
   return (
@@ -37,6 +38,10 @@ function App({ RouterComponent = Router, routerProps = {} } = {}) {
               <Route path="/about" element={<About />} />
               <Route path="/projects" element={<OurProjects />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/cookie-policy" element={<CookiePolicy />} />
+              <Route path="/careers" element={<Careers />} />
             </Routes>
           </main>
           <EmailButton />
