@@ -22,10 +22,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npm install --no-save --package-lock=false playwright@1.58.2 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - run: node --test tests/*.test.mjs
       - run: node tests/mobile-regression.cjs
+      - run: node tests/accessibility-regression.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
