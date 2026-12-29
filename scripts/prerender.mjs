@@ -1,8 +1,23 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
+import { getPageKey, pageModules } from '../src/route-map.mjs';
 import { render, routes } from '../dist-server/entry-server.mjs';
 
 const template = await readFile('dist/index.html', 'utf8');
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json','utf8'));
+function preloads(route, html) {
+  const visited = new Set(), files = new Set();
+  function visit(key) {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error('Missing client chunk: '+key);
+    for(const dependency of chunk.imports ?? []) visit(dependency);
+    if(chunk.file.endsWith('.js')) files.add(chunk.file);
+  }
+  visit(pageModules[getPageKey(route)]);
+  return [...files].filter(file=>!html.includes('href="/'+file+'"')&&!html.includes('src="/'+file+'"')).map(file=>'<link rel="modulepreload" crossorigin href="/'+file+'" />').join('\n    ');
+}
 const marker = '<div id="app"></div>';
 if (!template.includes(marker)) throw new Error('Missing app mount point');
 for (const route of routes) {
@@ -11,7 +26,8 @@ for (const route of routes) {
   const pageTemplate = ['/', '/services', '/trading', '/about'].includes(route)
     ? template.replace('</head>', '<link rel="preconnect" href="https://images.unsplash.com" />\n  </head>')
     : template;
-  const html = pageTemplate.replace(marker, () => '<div id="app">' + markup + '</div>');
+  const withPreloads = pageTemplate.replace('</head>', preloads(route,pageTemplate) + '\n  </head>');
+  const html = withPreloads.replace(marker, () => '<div id="app">' + markup + '</div>');
   const target = resolve('dist', '.' + route, 'index.html');
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);

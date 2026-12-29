@@ -39,6 +39,17 @@ const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.
         all.push({viewport:viewport.width,route,errors:[...errors],...metrics});
       }
       if(viewport.width===390){
+        const initialScripts=[];const track=req=>{if(req.resourceType()==='script')initialScripts.push(req.url());};
+        page.on('request',track);
+        await page.goto(origin+'/',{waitUntil:'networkidle'});
+        assert.ok(!initialScripts.some(url=>/\/Trading-[^/]+\.js/.test(url)),'Trading bundle must not load on the homepage');
+        await page.getByRole('button',{name:'Toggle menu'}).click();
+        await page.locator('header').getByRole('link',{name:'Trading',exact:true}).click();
+        await page.waitForURL(origin+'/trading');
+        await page.getByRole('heading',{name:'Professional Trading Solutions'}).waitFor();
+        assert.ok(initialScripts.some(url=>/\/Trading-[^/]+\.js/.test(url)),'Trading module loads on navigation');
+        console.log('ROUTE_LOADING',JSON.stringify({initialTrading:false,navigationTrading:true}));
+        page.off('request',track);
         await page.goto(origin+'/',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Toggle menu'}).click();await page.waitForTimeout(350);
         assert.equal(await page.getByRole('button',{name:'Toggle menu'}).getAttribute('aria-expanded'),'true');
         await page.locator('header').getByRole('link',{name:'Services',exact:true}).click();

@@ -36,7 +36,9 @@ try{
         const lhr=runner.lhr;
         if(lhr.runtimeError)throw Error(lhr.runtimeError.message);
         const n=id=>lhr.audits[id]?.numericValue??null;
-        const row={route,mode,score:Math.round(lhr.categories.performance.score*100),fcpMs:n('first-contentful-paint'),lcpMs:n('largest-contentful-paint'),tbtMs:n('total-blocking-time'),cls:n('cumulative-layout-shift'),speedIndexMs:n('speed-index'),transferBytes:n('total-byte-weight'),warnings:lhr.runWarnings,failedRequests:(lhr.audits['network-requests']?.details?.items||[]).filter(x=>x.failed||x.statusCode>=400).map(x=>({url:x.url,status:x.statusCode,failed:x.failed}))};
+        const requestItems=lhr.audits['network-requests']?.details?.items||[];
+        const scripts=requestItems.filter(x=>x.resourceType==='Script'&&x.url.startsWith(origin)).map(x=>({file:new URL(x.url).pathname,transferBytes:x.transferSize??0}));
+        const row={route,mode,scripts,initialJsTransferBytes:scripts.reduce((sum,x)=>sum+x.transferBytes,0),score:Math.round(lhr.categories.performance.score*100),fcpMs:n('first-contentful-paint'),lcpMs:n('largest-contentful-paint'),tbtMs:n('total-blocking-time'),cls:n('cumulative-layout-shift'),speedIndexMs:n('speed-index'),transferBytes:n('total-byte-weight'),warnings:lhr.runWarnings,failedRequests:(lhr.audits['network-requests']?.details?.items||[]).filter(x=>x.failed||x.statusCode>=400).map(x=>({url:x.url,status:x.statusCode,failed:x.failed}))};
         results.push(row);console.log('PERF_PAGE',JSON.stringify(row));
         await writeFile('qa-results/lighthouse/'+mode+'-'+(route==='/'?'home':route.slice(1))+'.json',runner.report);
       }finally{await chrome.kill();}
