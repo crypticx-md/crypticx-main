@@ -20,6 +20,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
   const origin='http://127.0.0.1:'+server.address().port;
   let browser;
   const results=[];
+  const keyboardErrors=[];
   try {
     browser=await chromium.launch({headless:true,args:['--no-sandbox']});
     const configs=[{width:390,height:844},{width:1440,height:900}].flatMap(viewport=>['light','dark'].map(colorScheme=>({viewport,colorScheme})));
@@ -43,6 +44,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
         await scan(route);
       }
       if(viewport.width===390){
+        try {
         await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
         await page.keyboard.press('Tab');
         assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Skip to main content');
@@ -60,9 +62,10 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
         const slide=page.getByRole('button',{name:'Slide 2',exact:true});
         await slide.focus();await page.keyboard.press('Enter');
         assert.equal(await slide.getAttribute('aria-pressed'),'true');
-        assert.equal(await page.getByRole('link',{name:'Trading Solutions'}).count(),1);
-        assert.equal(await page.getByRole('link',{name:'Explore Services'}).count(),0);
+        assert.equal(await page.locator('main section').first().getByRole('link',{name:'Trading Solutions',exact:true}).count(),1);
+        assert.equal(await page.locator('main section').first().getByRole('link',{name:'Explore Services',exact:true}).count(),0);
         console.log('KEYBOARD_MENU',JSON.stringify({colorScheme,skipLink:true,escape:true,focusReturned:true,slideSelection:true}));
+        } catch (error) {keyboardErrors.push({colorScheme,error:String(error.message)});console.error('KEYBOARD_ERROR',colorScheme,error);}
       }
       await context.close();
     }));
@@ -74,7 +77,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
       group.scans++;
       for(const node of violation.nodes) if(group.examples.length<8&&!group.examples.some(x=>JSON.stringify(x.target)===JSON.stringify(node.target)))group.examples.push({route:result.route,width:result.width,colorScheme:result.colorScheme,...node});
     }
-    console.log('A11Y_SUMMARY',JSON.stringify({scans:results.length,headingIssues:results.filter(x=>x.heading.length!==1).map(x=>({route:x.route,heading:x.heading})),violations:groups,incompleteScans:results.filter(x=>x.incomplete.length).length,observedThemes:[...new Set(results.map(x=>x.theme))]}));
-    if(Object.keys(groups).length||results.some(x=>x.heading.length!==1))process.exitCode=1;
+    console.log('A11Y_SUMMARY',JSON.stringify({scans:results.length,keyboardErrors,headingIssues:results.filter(x=>x.heading.length!==1).map(x=>({route:x.route,heading:x.heading})),violations:groups,incompleteScans:results.filter(x=>x.incomplete.length).length,observedThemes:[...new Set(results.map(x=>x.theme))]}));
+    if(keyboardErrors.length||Object.keys(groups).length||results.some(x=>x.heading.length!==1))process.exitCode=1;
   }finally{if(browser)await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});
