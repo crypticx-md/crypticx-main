@@ -18,7 +18,8 @@
 
 ## After approved production deployment
 - [ ] Verify public status codes, canonical host redirects, robots.txt, sitemap.xml, representative page content, and contact forms on production.
-- [ ] Verify the crypticx.io property in Google Search Console and submit https://www.crypticx.io/sitemap.xml only after production is live.
+- [x] Verify `sc-domain:crypticx.io` ownership in Google Search Console under the official company Google account; GSC Wizard confirms active owner/full access (2026-12-29).
+- [ ] Submit https://www.crypticx.io/sitemap.xml only after production is live.
 - [ ] Inspect key URLs and monitor indexing and real-user Core Web Vitals. Sitemap submission does not guarantee indexing.
 
 ## QA evidence (technical baseline, 2026-12-29)
@@ -26,7 +27,8 @@
 - [Performance run](https://github.com/crypticx-md/crypticx-main/actions/runs/52425804811): mobile Lighthouse home 93, services 94, contact 95; desktop 99 for each. Laboratory results, not field data.
 - Vercel confirms `crypticx.io`, `www.crypticx.io`, and `crypticx.xyz` are verified and not DNS-misconfigured. Optional DNS changes are suggested, not required. The apex `.io` redirects to `www` (dashboard showed HTTP 307); only `.xyz` permanent redirect was approved. Preserve email DNS records.
 - Older FormSubmit activation notices dated 2026-10-28 and a development-environment submission exist in the legacy company mailbox. Current delivery to info@crypticx.io is not verified. Do not treat historical email as proof of production delivery.
-- Search Console ownership and sitemap submission remain unverified.
+- Search Console ownership verified on 2026-12-29; GSC Wizard connected with full access. No sitemap submitted. Initial 28-day API window (2026-11-29 to 2026-12-26) returned zero clicks and impressions, but newly registered property data is still processing and settled-through boundary is unverified.
+- Homepage URL Inspection (2026-12-29): Crawled - currently not indexed, robots allowed, indexing allowed, fetch successful, mobile last crawl 2026-04-20, Google canonical https://www.crypticx.io/, user canonical not reported. This describes Google's prior crawl, not the new preview. Reinspect the public URL after approved release.
 
 ## Release gate
 No production deployment or domain mutation has been performed. Keep the release blocked until owner decisions and delivery checks are recorded, then verify the actual production deployment. Do not publish policy drafts or infer approval from the existence of draft files.
