@@ -45,7 +45,7 @@ function App({ RouterComponent = Router, routerProps = {} } = {}) {
               <Route path="/careers" element={<Careers />} />
             </Routes>
           </main>
-          <EmailButton />
+          <aside aria-label="Quick contact"><EmailButton /></aside>
           <Footer />
         </div>
       </RouterComponent>

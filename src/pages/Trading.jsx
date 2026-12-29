@@ -517,7 +517,7 @@ function Trading() {
           <p className="text-xl text-[#4B5563] dark:text-white mb-8 max-w-2xl mx-auto">
             Join thousands of successful traders who trust our platform for their trading needs.
           </p>
-          <button className="bg-secondary hover:bg-secondary-dark text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+          <button className="bg-cyan-800 hover:bg-cyan-900 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
             Get Started Now
           </button>
         </div>
