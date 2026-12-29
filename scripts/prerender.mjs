@@ -8,7 +8,10 @@ if (!template.includes(marker)) throw new Error('Missing app mount point');
 for (const route of routes) {
   const markup = render(route);
   if (!markup.includes('<main') || !markup.includes('<h1')) throw new Error('Missing page content: ' + route);
-  const html = template.replace(marker, () => '<div id="app">' + markup + '</div>');
+  const pageTemplate = ['/', '/services', '/trading', '/about'].includes(route)
+    ? template.replace('</head>', '<link rel="preconnect" href="https://images.unsplash.com" />\n  </head>')
+    : template;
+  const html = pageTemplate.replace(marker, () => '<div id="app">' + markup + '</div>');
   const target = resolve('dist', '.' + route, 'index.html');
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);

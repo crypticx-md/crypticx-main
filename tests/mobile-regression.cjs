@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(process.cwd(), 'dist');
 const paths=['/','/services','/services/web-development','/services/ai-solutions','/services/mobile-applications','/services/blockchain-development','/services/cloud-integration','/services/ui-ux-design','/services/nfts-smart-contracts','/trading','/academy','/about','/projects','/contact','/privacy-policy','/cookie-policy','/terms-and-conditions','/careers'];
 const viewports=[{width:320,height:568},{width:375,height:667},{width:390,height:844},{width:430,height:932},{width:768,height:1024}];
-const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png'};
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp'};
 (async()=>{
   const server=http.createServer(async(req,res)=>{
     const u=new URL(req.url,'http://localhost');let file=path.join(root,u.pathname);

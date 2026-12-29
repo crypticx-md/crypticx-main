@@ -6,7 +6,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve('dist');
 const routes = ['/','/services','/services/web-development','/services/ai-solutions','/services/mobile-applications','/services/blockchain-development','/services/cloud-integration','/services/ui-ux-design','/services/nfts-smart-contracts','/trading','/academy','/about','/projects','/contact','/privacy-policy','/cookie-policy','/terms-and-conditions','/careers'];
-const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'];
 (async () => {
   const server = http.createServer(async (req,res) => {

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
 const navItems = [
@@ -52,10 +51,7 @@ export default function Navbar() {
   };
 
   return (
-    <motion.header
-      initial={false}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`sticky top-0 z-50 border-b transition-all duration-500 ${
         scrolled
           ? 'border-slate-200/80 bg-white/75 py-2 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75'
@@ -69,7 +65,10 @@ export default function Navbar() {
           >
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/30 to-violet-500/30 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" />
             <img
-              src="/blackLogo.png"
+              src="/blackLogo-nav.webp"
+              width={192}
+              height={192}
+              decoding="async"
               alt=""
               className={`relative h-14 w-14 object-contain md:h-16 md:w-16 ${scrolled ? 'md:h-14 md:w-14' : ''}`}
             />
@@ -114,16 +113,10 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
-
-      <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
+          <div
             id="mobile-navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/95 md:hidden"
+            className="motion-safe:animate-fade-in overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/95 md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
               {navItems.map(({ to, label }) => (
@@ -141,9 +134,8 @@ export default function Navbar() {
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

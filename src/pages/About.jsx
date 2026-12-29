@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HeroImage from '../components/HeroImage';
 import { FaRocket, FaLightbulb, FaUsers, FaChartLine, FaAward, FaHandshake, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 export default function About() {
@@ -50,10 +51,7 @@ export default function About() {
           >
             <div className={`relative h-full bg-gradient-to-r ${banner.bgColor}`}>
               {/* Overlay Image */}
-              <div 
-                className="absolute inset-0 opacity-30 bg-cover bg-center"
-                style={{ backgroundImage: `url(${banner.image})` }}
-              ></div>
+              <HeroImage image={banner.image} className="absolute inset-0 opacity-30" />
               {/* Content */}
               <div className="relative z-10 h-full flex flex-col items-center justify-center text-white px-4">
                 <div className="transform hover:scale-110 transition-transform duration-300 mb-8">

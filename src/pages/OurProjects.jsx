@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { FaGamepad, FaCoins, FaBrain, FaChartLine, FaBriefcase } from 'react-icons/fa';
 
 const projects = [
@@ -56,11 +55,8 @@ function OurProjects() {
   return (
     <div className="min-h-screen px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <motion.div
+        <div
           className="mb-16 text-center"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
         >
           <span className="section-eyebrow">Portfolio</span>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl lg:text-6xl">
@@ -69,16 +65,12 @@ function OurProjects() {
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
             Original products and ideas — from AI and trading technology to gaming and blockchain.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid gap-8 md:grid-cols-2">
           {projects.map((project, index) => (
-            <motion.article
+            <article
               key={project.title}
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.06 }}
               className="glass-card group relative overflow-hidden border border-slate-200/60 p-8 dark:border-white/10"
             >
               <div
@@ -108,7 +100,7 @@ function OurProjects() {
                   {project.status}
                 </span>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

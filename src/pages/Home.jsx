@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import HeroImage from '../components/HeroImage';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   FaRocket,
   FaChartLine,
@@ -10,11 +10,6 @@ import {
   FaArrowRight,
   FaStar,
 } from 'react-icons/fa';
-
-const fadeIn = {
-  initial: false,
-  animate: { opacity: 1, y: 0 },
-};
 
 function Home() {
   const banners = [
@@ -127,47 +122,31 @@ function Home() {
             <div
               className={`relative h-full bg-gradient-to-br ${banner.bgColor}`}
             >
-              <div
-                className="absolute inset-0 scale-105 bg-cover bg-center opacity-40 transition-transform duration-[20s] ease-linear"
-                style={{
-                  backgroundImage: `url(${banner.image})`,
-                }}
-              />
+              <HeroImage image={banner.image} className="absolute inset-0 scale-105 opacity-40" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
               <div className="absolute inset-0 bg-hero-shine opacity-30" />
 
               <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
-                <motion.div
+                <div
                   key={banner.id}
-                  initial={false}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6 }}
                   className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md md:h-24 md:w-24"
                 >
                   {React.cloneElement(banner.icon, {
                     className: 'text-4xl text-white md:text-5xl',
                   })}
-                </motion.div>
-                <motion.h2
+                </div>
+                <h2
                   className="max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
-                  {...fadeIn}
-                  transition={{ delay: 0.05 }}
                 >
                   {banner.title}
-                </motion.h2>
-                <motion.p
+                </h2>
+                <p
                   className="mt-4 max-w-2xl text-lg text-slate-200 md:text-xl"
-                  initial={false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 }}
                 >
                   {banner.description}
-                </motion.p>
-                <motion.div
+                </p>
+                <div
                   className="mt-10"
-                  initial={false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 }}
                 >
                   <Link
                     to={banner.to}
@@ -176,7 +155,7 @@ function Home() {
                     {banner.buttonText}
                     <FaArrowRight className="text-sm" />
                   </Link>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
@@ -203,12 +182,8 @@ function Home() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <motion.div
+        <div
           className="mb-16 text-center"
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
         >
           <span className="section-eyebrow">
             <FaStar className="mr-2 inline text-xs" />
@@ -221,16 +196,12 @@ function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
             Technology, markets, and education — integrated so you can build with confidence.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
           {divisions.map((d, i) => (
-            <motion.div
+            <div
               key={d.title}
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
               className={`glass-card group border ${d.border}`}
             >
               <div
@@ -253,15 +224,12 @@ function Home() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.div
+        <div
           className="glass-panel relative mt-20 overflow-hidden p-8 md:p-12"
-          initial={false}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
         >
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-500/20 blur-3xl" />
           <div className="absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-violet-600/20 blur-3xl" />
@@ -277,13 +245,10 @@ function Home() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
+        <div
           className="mt-20 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-900 to-slate-800 p-10 text-center dark:border-white/10 dark:from-slate-900 dark:to-violet-950/50"
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           <h2 className="text-3xl font-bold text-white md:text-4xl">
             Ready to move forward?
@@ -299,7 +264,7 @@ function Home() {
               About CrypticX
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

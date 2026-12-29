@@ -75,5 +75,25 @@
       "source": "/careers",
       "destination": "/careers/index.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/blackLogo-nav.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/favicon-64.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
   ]
 }

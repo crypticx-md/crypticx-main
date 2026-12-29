@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HeroImage from '../components/HeroImage';
 import { FaChartLine, FaShieldAlt, FaRobot, FaUsers, FaGlobe, FaChartBar, FaBuilding, FaNewspaper, FaBell, FaWhatsapp, FaTelegram } from 'react-icons/fa';
 import ContactButtons from '../components/ContactButtons';
 
@@ -60,10 +61,7 @@ function Trading() {
           >
             <div className={`relative h-full bg-gradient-to-r ${banner.bgColor}`}>
               {/* Overlay Image */}
-              <div 
-                className="absolute inset-0 opacity-30 bg-cover bg-center"
-                style={{ backgroundImage: `url(${banner.image})` }}
-              ></div>
+              <HeroImage image={banner.image} className="absolute inset-0 opacity-30" />
               {/* Content */}
               <div className="relative z-10 h-full flex flex-col items-center justify-center text-white px-4">
                 <p className="text-4xl md:text-5xl font-bold mb-4 text-center text-white">

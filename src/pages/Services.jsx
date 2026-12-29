@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HeroImage from '../components/HeroImage';
 import { Link } from 'react-router-dom';
 import { FaChartLine, FaRobot, FaShieldAlt, FaUsers } from 'react-icons/fa';
 import { bannerServices, services } from '../data/services';
@@ -22,10 +23,7 @@ function Services() {
               }`}
             >
               <div className={`relative h-full bg-gradient-to-r ${banner.bannerGradient}`}>
-                <div
-                  className="absolute inset-0 bg-cover bg-center opacity-30"
-                  style={{ backgroundImage: `url(${banner.bannerImage})` }}
-                />
+                <HeroImage image={banner.bannerImage} className="absolute inset-0 opacity-30" />
                 <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-white">
                   <div className="mb-8 transform text-white transition-transform duration-300 hover:scale-110">
                     <BannerIcon className="text-6xl" />
