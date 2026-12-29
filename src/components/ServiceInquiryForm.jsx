@@ -142,6 +142,10 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
         </label>
       </div>
 
+      <p className="relative mt-5 text-sm leading-6 text-slate-600 dark:text-slate-400">
+        Your inquiry and any attachment are sent through FormSubmit for our team to review. Please do not include passwords, payment information, identity documents or other sensitive material. Read our <a className="font-semibold underline" href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy (opens in a new tab)</a>.
+      </p>
+
       <button type="submit" className="btn-primary relative mt-7 w-full gap-2 py-4 text-base">
         Submit inquiry
         <FaPaperPlane />

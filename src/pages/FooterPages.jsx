@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 
 const company = 'CrypticX Technologies Ltd';
 const contact = 'info@crypticx.io';
@@ -93,17 +94,30 @@ export function TermsAndConditions() {
 }
 
 export function CookiePolicy() {
+  const { isDarkMode, themeReady, savedPreference, preferenceMessage, enableThemeMemory, disableThemeMemory } = useTheme();
   return <Page title="Cookie Policy" subtitle="Storage and similar technologies used by the corporate website.">
-    <Section title="Browser storage">
-      <p>The current website code stores a light or dark display preference in local storage using the key <code className="rounded bg-slate-200/60 px-1 dark:bg-white/10">theme</code>. This setting can persist after the browser is closed and is used to restore the site's appearance. It is not a marketing identifier in the inspected code.</p>
-      <p>You can clear this setting using your browser's site-data controls. The theme toggle changes the appearance. Clearing site data may also remove other settings or sign-in information.</p>
-      <p><strong>Owner review:</strong> confirm the appropriate consent or exception for persistence, and implement an explicit remember-preference choice or session-only storage before production release as appropriate.</p>
+    <Section title="Your display preference">
+      <p>Light and dark modes work without saving a preference on your device. By default, the display follows your system setting on a new page load; a change remains active during navigation within the site.</p>
+      <p>If you choose to remember your display, the site stores the theme and expiry date in local storage using the key <code className="rounded bg-slate-200/60 px-1 dark:bg-white/10">crypticx.theme.v1</code>. It is used only to restore the appearance, not to recognise you for advertising. The choice expires 90 days after you enable it; the site removes expired records when it next checks your storage.</p>
+      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-slate-950/40">
+        <p className="font-semibold text-slate-900 dark:text-white">Remember my theme on this device</p>
+        <p className="text-sm" aria-live="polite">{!themeReady ? 'Loading preference…' : savedPreference ? 'On — your theme is saved.' : 'Off — no persistent theme preference is saved.'}</p>
+        <p className="text-sm">Current theme: {isDarkMode ? 'Dark' : 'Light'}. You can change or withdraw this choice at any time.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button type="button" disabled={!themeReady || !!savedPreference} onClick={enableThemeMemory}
+            className="btn-primary disabled:cursor-not-allowed disabled:opacity-50">Remember for 90 days</button>
+          <button type="button" disabled={!themeReady || !savedPreference} onClick={disableThemeMemory}
+            className="rounded-xl border border-slate-300 px-4 py-2 font-semibold text-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:text-white">Forget saved theme</button>
+        </div>
+        <p role="status" className="mt-3 text-sm">{preferenceMessage}</p>
+      </div>
+      <p>You may also clear site data using your browser settings. This can remove other website preferences or sign-in data.</p>
     </Section>
     <Section title="Third-party technology">
       <p>The website is hosted on Vercel, uses Google Fonts and links to external communications services. Submitting a form connects to FormSubmit. Those services may use their own storage or request information. Protected Vercel previews may use an authentication cookie; a protected preview is not the public production site.</p>
     </Section>
     <Section title="Analytics and optional cookies">
-      <p>No advertising or analytics tags were identified in the inspected website entry file. This is not a completed cookie audit. Before publication, confirm production response cookies, browser storage, any analytics enabled at the hosting layer, and third-party scripts. If optional technologies require consent, enable them only after a valid choice and provide an accessible withdrawal mechanism.</p>
+      <p>No advertising or analytics tags were identified in the inspected website entry file, and Vercel Web Analytics reports no activation for this project at the time of review. This is not a completed cookie audit. Before publication, confirm production response cookies, browser storage, and third-party scripts. If optional technologies require consent, enable them only after a valid choice and provide an accessible withdrawal mechanism.</p>
     </Section>
     <Section title="Further information">
       <p>See our <Link className="underline" to="/privacy-policy">Privacy Policy</Link> or contact <ContactEmail />.</p>
