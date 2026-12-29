@@ -30,7 +30,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.
           const menu=header.querySelector('button[aria-label="Toggle menu"]');
           const main=document.querySelector('main');
           const rect=e=>e.getBoundingClientRect();
-          const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';
+          const visible=e=>Boolean(e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none');
           const controls=[...document.querySelectorAll('header a,header button, main input:not([type=hidden]):not([type=file]), main textarea, main button, footer input:not([type=hidden]):not([name="_honey"]), footer button, footer a')].filter(e=>visible(e)&&rect(e).width>0&&rect(e).height>0);
           const clipped=controls.filter(e=>rect(e).left<-1||rect(e).right>innerWidth+1).map(e=>({label:(e.getAttribute('aria-label')||e.innerText||e.name||e.tagName).slice(0,40),left:Math.round(rect(e).left),right:Math.round(rect(e).right)}));
           const navbar=header.querySelector('nav');
@@ -52,6 +52,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.
           checked.push({link,submit:await page.getByRole('button',{name:'Submit inquiry'}).isVisible()});
           await page.getByRole('link',{name:'Back to services'}).click();await page.waitForURL(origin+'/services');
         }
+        assert.equal(checked.length,7);assert.ok(checked.every(item=>item.submit));
         await page.locator('footer').getByRole('link',{name:'Contact',exact:true}).click();await page.waitForURL(origin+'/contact');
         await page.getByRole('button',{name:'Send project request'}).click();
         const validation=await page.evaluate(()=>({active:document.activeElement?.name,contactValid:document.querySelector('main form').checkValidity(),attachmentRequired:document.querySelector('main input[type=file]').required,newsletterConsentRequired:document.querySelector('footer input[name=marketing_consent]').required}));
