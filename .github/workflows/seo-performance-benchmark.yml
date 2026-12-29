@@ -1,0 +1,32 @@
+name: SEO performance benchmark
+on:
+  push:
+    branches:
+      - seo/technical-foundation
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-perf-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false lighthouse@12.8.2
+      - run: node tests/performance-benchmark.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-performance-results
+          path: qa-results/
+          if-no-files-found: ignore
+          retention-days: 7
