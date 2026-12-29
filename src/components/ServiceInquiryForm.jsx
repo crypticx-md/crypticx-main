@@ -2,22 +2,20 @@ import React, { useState, useEffect } from 'react';
 import {
   FaEnvelope,
   FaFileAlt,
-  FaFilePdf,
   FaPaperPlane,
   FaPhoneAlt,
-  FaUpload,
   FaUser
 } from 'react-icons/fa';
-import { SERVICE_INQUIRY_EMAIL } from '../data/services';
+import { FORM_ACTION } from '../data/contact.mjs';
+import PdfAttachment from './PdfAttachment';
 
 function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
-  const [selectedFile, setSelectedFile] = useState('');
   const [origin, setOrigin] = useState('https://www.crypticx.io');
   useEffect(() => { setOrigin(window.location.origin); }, []);
 
   return (
     <form
-      action={`https://formsubmit.co/${SERVICE_INQUIRY_EMAIL}`}
+      action={FORM_ACTION}
       method="POST"
       encType="multipart/form-data"
       className="glass-panel relative overflow-hidden p-6 md:p-8"
@@ -36,7 +34,7 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
         name="_subject"
         value={`New ${serviceTitle} inquiry from CrypticX`}
       />
-      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="service" value={serviceTitle} />
       <input
@@ -113,33 +111,7 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
           />
         </label>
 
-        <label className="group block cursor-pointer sm:col-span-2">
-          <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-            <FaFilePdf className="text-rose-500" />
-            Upload PDF
-            <span className="text-xs font-normal text-slate-500">(optional)</span>
-          </span>
-          <div className="rounded-2xl border border-dashed border-cyan-300/80 bg-cyan-50/60 p-5 text-center transition group-hover:border-violet-400 group-hover:bg-violet-50/60 dark:border-cyan-400/30 dark:bg-cyan-400/5 dark:group-hover:border-violet-400/50 dark:group-hover:bg-violet-400/10">
-            <input
-              type="file"
-              name="attachment"
-              accept="application/pdf,.pdf"
-              className="sr-only"
-              onChange={(event) => {
-                setSelectedFile(event.target.files?.[0]?.name || '');
-              }}
-            />
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-cyan-600 shadow-md dark:bg-slate-950/70 dark:text-cyan-300">
-              <FaUpload />
-            </span>
-            <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-white">
-              {selectedFile || 'Attach a PDF brief if you have one'}
-            </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              PDF files only, up to 10MB
-            </p>
-          </div>
-        </label>
+        <PdfAttachment id="service-pdf" />
       </div>
 
       <p className="relative mt-5 text-sm leading-6 text-slate-600 dark:text-slate-400">

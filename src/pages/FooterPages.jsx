@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
 const company = 'CrypticX Technologies Ltd';
-const contact = 'info@crypticx.io';
+import { CONTACT_EMAIL as contact } from '../data/contact.mjs';
 
 function ContactEmail() {
   return <a className="text-cyan-700 underline dark:text-cyan-300" href={`mailto:${contact}`}>{contact}</a>;
@@ -47,14 +47,14 @@ export function PrivacyPolicy() {
     <Section title="Information collected and why">
       <p>When you contact us or request a project, the forms ask for your name, email address, telephone number and project description or message. They allow PDF project briefs to be attached. We use the information to consider your request, communicate with you, and plan or discuss potential services. Please do not include passwords, identity documents, payment card details or sensitive information in a brief.</p>
       <p>Hosting infrastructure may process connection and request information, such as IP addresses and browser information, to deliver and protect the website. Exact logging and retention settings require verification.</p>
-      <p>The website currently contains a newsletter email field, but its submission handler does not send the address to a mailing service. No newsletter subscription should be inferred from using that field.</p>
+      <p>The newsletter request form asks for your email address and explicit permission to receive CrypticX product news and academy updates. A request is forwarded to our inquiry inbox for review and confirmation; submitting it does not automatically subscribe you. You can withdraw permission at any time by emailing us.</p>
     </Section>
     <Section title="Proposed lawful bases">
-      <p>Where you request a service for yourself, steps towards a contract may be an appropriate basis for assessing your inquiry. For general or business-to-business correspondence and website security, legitimate interests may apply, subject to a documented assessment. Legal obligations may apply to records we are required to keep. Marketing consent or another applicable basis must be assessed separately before mailing subscriptions are enabled.</p>
+      <p>Where you request a service for yourself, steps towards a contract may be an appropriate basis for assessing your inquiry. For general or business-to-business correspondence and website security, legitimate interests may apply, subject to a documented assessment. Legal obligations may apply to records we are required to keep. The newsletter request provides a separate affirmative marketing opt-in. Before mailing starts, the owner must establish confirmation, consent recording and withdrawal procedures.</p>
       <p><strong>Owner review:</strong> confirm and document the legal basis for each processing activity, including any external outreach, recruitment or marketing not covered by this notice.</p>
     </Section>
     <Section title="Service providers and sharing">
-      <p>The website is hosted on Vercel. Contact and service inquiry forms post their contents, including any attachment, to FormSubmit, which forwards messages to designated Gmail inboxes. The site also requests fonts from Google Fonts. Clicking messaging links may open WhatsApp or Telegram; those providers have their own privacy notices.</p>
+      <p>The website is hosted on Vercel. Contact, service inquiry and newsletter request forms post their contents to FormSubmit for delivery to info@crypticx.io. Project requests may include an attachment. FormSubmit may use Google reCAPTCHA to prevent spam. The provider documents a 30-day submission archive, excluding uploaded files; mailbox retention and contractual arrangements still require verification. The site also requests fonts from Google Fonts. Clicking messaging links may open WhatsApp or Telegram; those providers have their own privacy notices.</p>
       <p><strong>Owner review:</strong> verify provider contracts, roles, authorised mailbox access, and any other recipients or disclosures. Confirm whether information is accessed or transferred outside the UK or EEA and the applicable safeguards, and how visitors can obtain details of those safeguards.</p>
     </Section>
     <Section title="How long information is kept">

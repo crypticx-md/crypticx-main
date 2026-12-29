@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CONTACT_EMAIL, FORM_ACTION, NEWSLETTER_CONSENT } from '../data/contact.mjs';
 import { FaWhatsapp, FaTelegram, FaEnvelope } from 'react-icons/fa';
 
 function Footer() {
@@ -101,10 +102,10 @@ function Footer() {
               <div className="flex items-start gap-2">
                 <FaEnvelope className="mt-0.5 shrink-0 text-slate-500" />
                 <a
-                  href="mailto:info@crypticx.io"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="break-all text-sm text-slate-400 hover:text-cyan-300"
                 >
-                  info@crypticx.io
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>
@@ -115,24 +116,21 @@ function Footer() {
               Updates
             </h3>
             <p className="mb-4 text-sm text-slate-400">
-              Subscribe for product news and academy openings.
+              Request product news and academy updates. We'll confirm your request before adding you to a mailing list.
             </p>
-            <form
-              className="relative"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                placeholder="you@email.com"
-                className="w-full rounded-xl border border-white/10 bg-slate-900/80 py-3 pl-4 pr-24 text-sm text-white placeholder-slate-500 outline-none ring-cyan-500/40 transition-shadow focus:ring-2"
-                aria-label="Newsletter email"
-              />
-              <button
-                type="submit"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-gradient-to-r from-cyan-500 to-violet-600 px-3 py-1.5 text-xs font-semibold text-white"
-              >
-                Join
-              </button>
+            <form action={FORM_ACTION} method="POST" className="space-y-3">
+              <input type="hidden" name="_subject" value="CrypticX newsletter opt-in request" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+              <label className="block text-xs font-medium text-slate-300" htmlFor="newsletter-email">Email address</label>
+              <input id="newsletter-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com"
+                className="w-full rounded-xl border border-white/10 bg-slate-900/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none ring-cyan-500/40 focus:ring-2" />
+              <label className="flex items-start gap-2 text-xs leading-5 text-slate-300">
+                <input type="checkbox" name="marketing_consent" value={NEWSLETTER_CONSENT} required className="mt-1 h-4 w-4 shrink-0 accent-cyan-500" />
+                <span>{NEWSLETTER_CONSENT}</span>
+              </label>
+              <button type="submit" className="w-full rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white">Request updates</button>
+              <p className="text-xs leading-5 text-slate-400">This sends a request via FormSubmit, not an instant subscription. Withdraw by emailing <a className="underline" href={`mailto:${CONTACT_EMAIL}?subject=Unsubscribe`}>{CONTACT_EMAIL}</a>. <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</p>
             </form>
           </div>
         </div>
@@ -196,10 +194,10 @@ function Footer() {
     <p>
       Email:&nbsp;
       <a
-        href="mailto:info@crypticx.io"
+        href={`mailto:${CONTACT_EMAIL}`}
         className="text-cyan-400 hover:text-cyan-300"
       >
-        info@crypticx.io
+        {CONTACT_EMAIL}
       </a>
     </p>
 

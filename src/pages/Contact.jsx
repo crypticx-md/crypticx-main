@@ -1,17 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { CONTACT_EMAIL, FORM_ACTION } from '../data/contact.mjs';
+import PdfAttachment from '../components/PdfAttachment';
 import {
   FaEnvelope,
-  FaFilePdf,
   FaPaperPlane,
   FaPhoneAlt,
   FaTelegram,
-  FaUpload,
   FaUser,
   FaWhatsapp
 } from 'react-icons/fa';
 
 function Contact() {
-  const [selectedFile, setSelectedFile] = useState('');
 
   return (
     <div className="min-h-screen px-4 py-16 sm:px-6 lg:px-8">
@@ -42,7 +41,7 @@ function Contact() {
             </div>
 
             <a
-              href="mailto:mdfahad041123@gmail.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white/50 p-4 transition-all hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-glow-sm dark:border-white/10 dark:bg-slate-900/40"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white">
@@ -53,7 +52,7 @@ function Contact() {
                   Email
                 </p>
                 <p className="font-medium text-slate-900 dark:text-white">
-                  mdfahad041123@gmail.com
+                  {CONTACT_EMAIL}
                 </p>
               </div>
             </a>
@@ -72,7 +71,7 @@ function Contact() {
                   WhatsApp
                 </p>
                 <p className="font-medium text-slate-900 dark:text-white">
-                  Ireland & Pakistan numbers
+                  Message our team
                 </p>
               </div>
             </a>
@@ -98,7 +97,7 @@ function Contact() {
           </div>
 
           <form
-            action="https://formsubmit.co/mdfahad041123@gmail.com"
+            action={FORM_ACTION}
             method="POST"
             encType="multipart/form-data"
             className="glass-panel relative overflow-hidden p-6 md:p-8"
@@ -113,7 +112,7 @@ function Contact() {
             />
 
             <input type="hidden" name="_subject" value="New IT services inquiry from CrypticX" />
-            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <input type="hidden" name="_template" value="table" />
 
             <div className="relative">
@@ -122,7 +121,7 @@ function Contact() {
                 Tell us what you need
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-                Share the essentials and upload your PDF brief. We&apos;ll review
+                Share the essentials and optionally attach your PDF brief. We&apos;ll review
                 the details and get back to you with the next best step.
               </p>
             </div>
@@ -184,47 +183,21 @@ function Contact() {
                 />
               </label>
 
-              <label className="group block cursor-pointer sm:col-span-2">
-                <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  <FaFilePdf className="text-rose-500" />
-                  Upload PDF
-                </span>
-                <div className="rounded-2xl border border-dashed border-cyan-300/80 bg-cyan-50/60 p-5 text-center transition group-hover:border-violet-400 group-hover:bg-violet-50/60 dark:border-cyan-400/30 dark:bg-cyan-400/5 dark:group-hover:border-violet-400/50 dark:group-hover:bg-violet-400/10">
-                  <input
-                    type="file"
-                    name="attachment"
-                    accept="application/pdf,.pdf"
-                    required
-                    className="sr-only"
-                    onChange={(event) => {
-                      setSelectedFile(event.target.files?.[0]?.name || '');
-                    }}
-                  />
-                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-cyan-600 shadow-md dark:bg-slate-950/70 dark:text-cyan-300">
-                    <FaUpload />
-                  </span>
-                  <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-white">
-                    {selectedFile || 'Click to attach your PDF brief'}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    PDF files only, up to 10MB
-                  </p>
-                </div>
-              </label>
+              <PdfAttachment id="contact-pdf" />
             </div>
 
             <p className="relative mt-5 text-sm leading-6 text-slate-600 dark:text-slate-400">
-        Your inquiry and any attachment are sent through FormSubmit for our team to review. Please do not include passwords, payment information, identity documents or other sensitive material. Read our <a className="font-semibold underline" href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy (opens in a new tab)</a>.
-      </p>
+              Your inquiry and any attachment are sent through FormSubmit for our team to review. Please do not include passwords, payment information, identity documents or other sensitive material. Read our <a className="font-semibold underline" href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy (opens in a new tab)</a>.
+            </p>
 
-      <button type="submit" className="btn-primary relative mt-7 w-full gap-2 py-4 text-base">
+            <button type="submit" className="btn-primary relative mt-7 w-full gap-2 py-4 text-base">
               Send project request
               <FaPaperPlane />
             </button>
 
             <p className="relative mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
-              Your details and PDF will be submitted to
-              {' '}mdfahad041123@gmail.com.
+              Your details and any attachment will be submitted to
+              {' '}{CONTACT_EMAIL}.
             </p>
           </form>
         </div>
