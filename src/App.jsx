@@ -12,6 +12,7 @@ import Academy from './pages/Academy';
 import About from './pages/About';
 import OurProjects from './pages/OurProjects';
 import Contact from './pages/Contact';
+import CorporatePolicies from './pages/CorporatePolicies';
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/projects" element={<OurProjects />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/corporate-policies" element={<CorporatePolicies />} />
             </Routes>
           </main>
           <EmailButton />

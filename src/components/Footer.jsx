@@ -141,6 +141,9 @@ function Footer() {
 
   {/* Legal Links */}
   <div className="mb-6 flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+    <Link to="/corporate-policies" className="transition hover:text-cyan-400">
+      Corporate Policies
+    </Link>
     <a
       href="/privacy-policy"
       className="transition hover:text-cyan-400"
