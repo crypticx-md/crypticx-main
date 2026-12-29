@@ -27,6 +27,8 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: node tests/mobile-regression.cjs
       - run: node tests/accessibility-regression.cjs
+      - name: Verify simulated production SEO output (no deployment)
+        run: VERCEL_ENV=production npm run build && VERCEL_ENV=production node --test tests/seo-release.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

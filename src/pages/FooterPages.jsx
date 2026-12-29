@@ -54,7 +54,7 @@ export function PrivacyPolicy() {
       <p><strong>Owner review:</strong> confirm and document the legal basis for each processing activity, including any external outreach, recruitment or marketing not covered by this notice.</p>
     </Section>
     <Section title="Service providers and sharing">
-      <p>The website is hosted on Vercel. Contact, service inquiry and newsletter request forms post their contents to FormSubmit for delivery to info@crypticx.io. Project requests may include an attachment. FormSubmit may use Google reCAPTCHA to prevent spam. The provider documents a 30-day submission archive, excluding uploaded files; mailbox retention and contractual arrangements still require verification. The site also requests fonts from Google Fonts. Clicking messaging links may open WhatsApp or Telegram; those providers have their own privacy notices.</p>
+      <p>The website is hosted on Vercel. Contact, service inquiry and newsletter request forms post their contents to FormSubmit for delivery to info@crypticx.io. Project requests may include an attachment. FormSubmit may use Google reCAPTCHA to prevent spam. The provider documents a 30-day submission archive, excluding uploaded files; mailbox retention and contractual arrangements still require verification. The site also requests fonts from Google Fonts and decorative banner images from Unsplash. Clicking messaging links may open WhatsApp or Telegram; those providers have their own privacy notices.</p>
       <p><strong>Owner review:</strong> verify provider contracts, roles, authorised mailbox access, and any other recipients or disclosures. Confirm whether information is accessed or transferred outside the UK or EEA and the applicable safeguards, and how visitors can obtain details of those safeguards.</p>
     </Section>
     <Section title="How long information is kept">
@@ -114,7 +114,7 @@ export function CookiePolicy() {
       <p>You may also clear site data using your browser settings. This can remove other website preferences or sign-in data.</p>
     </Section>
     <Section title="Third-party technology">
-      <p>The website is hosted on Vercel, uses Google Fonts and links to external communications services. Submitting a form connects to FormSubmit. Those services may use their own storage or request information. Protected Vercel previews may use an authentication cookie; a protected preview is not the public production site.</p>
+      <p>The website is hosted on Vercel, requests Google Fonts and Unsplash banner images, and links to external communications services. Submitting a form connects to FormSubmit. Those services may use their own storage or request information. Protected Vercel previews may use an authentication cookie; a protected preview is not the public production site.</p>
     </Section>
     <Section title="Analytics and optional cookies">
       <p>No advertising or analytics tags were identified in the inspected website entry file, and Vercel Web Analytics reports no activation for this project at the time of review. This is not a completed cookie audit. Before publication, confirm production response cookies, browser storage, and third-party scripts. If optional technologies require consent, enable them only after a valid choice and provide an accessible withdrawal mechanism.</p>

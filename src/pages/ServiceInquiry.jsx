@@ -36,10 +36,9 @@ function ServiceInquiry() {
           <div className="mb-8 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
             <FaCheckCircle className="mt-0.5 shrink-0 text-lg" />
             <div>
-              <p className="font-semibold">Inquiry sent successfully</p>
+              <p className="font-semibold">Thank you for your inquiry</p>
               <p className="mt-1 text-sm opacity-90">
-                Thank you for your interest in {service.title}. Our team will
-                contact you shortly.
+                This page cannot verify email delivery. If you do not receive a reply, contact info@crypticx.io directly.
               </p>
             </div>
           </div>
@@ -56,9 +55,9 @@ function ServiceInquiry() {
             </div>
 
             <div className="mt-8 text-center lg:text-left">
-              <span className="section-eyebrow">{service.title}</span>
+              <span className="section-eyebrow">Service inquiry</span>
               <h1 className="mt-4 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-                Let&apos;s build something great
+                {service.title}
               </h1>
               <p className="mt-4 text-slate-600 dark:text-slate-300">
                 {service.description}

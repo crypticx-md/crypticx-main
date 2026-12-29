@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
+import PageMetadata from './components/PageMetadata';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import EmailButton from './components/EmailButton';
@@ -11,6 +12,7 @@ function App({ pages, RouterComponent = Router, routerProps = {} }) {
   return (
     <ThemeProvider>
       <RouterComponent {...routerProps}>
+        <PageMetadata />
         <div className="app-surface relative flex min-h-screen flex-col overflow-x-hidden">
           <div
             className="pointer-events-none fixed inset-0 -z-10"
