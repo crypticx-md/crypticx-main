@@ -3,6 +3,7 @@ const { source: axe } = require('axe-core');
 const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const assert = require('node:assert/strict');
 const root = path.resolve('dist');
 const routes = ['/','/services','/services/web-development','/services/ai-solutions','/services/mobile-applications','/services/blockchain-development','/services/cloud-integration','/services/ui-ux-design','/services/nfts-smart-contracts','/trading','/academy','/about','/projects','/contact','/privacy-policy','/cookie-policy','/terms-and-conditions','/careers'];
 const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
@@ -43,12 +44,25 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
       }
       if(viewport.width===390){
         await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
-        await page.getByRole('button',{name:'Toggle menu'}).click();
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Skip to main content');
+        await page.keyboard.press('Enter');
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
+        const toggle=page.getByRole('button',{name:'Toggle menu'});
+        await toggle.focus();await page.keyboard.press('Enter');
+        assert.equal(await toggle.getAttribute('aria-expanded'),'true');
         await page.waitForTimeout(400);
         await scan('/','menu-open');
         await page.keyboard.press('Escape');
         const menu=page.getByRole('button',{name:'Toggle menu'});
-        console.log('KEYBOARD_MENU',JSON.stringify({colorScheme,expandedAfterEscape:await menu.getAttribute('aria-expanded'),focused:await menu.evaluate(e=>document.activeElement===e)}));
+        assert.equal(await menu.getAttribute('aria-expanded'),'false');
+        assert.equal(await menu.evaluate(e=>document.activeElement===e),true);
+        const slide=page.getByRole('button',{name:'Slide 2',exact:true});
+        await slide.focus();await page.keyboard.press('Enter');
+        assert.equal(await slide.getAttribute('aria-pressed'),'true');
+        assert.equal(await page.getByRole('link',{name:'Trading Solutions'}).count(),1);
+        assert.equal(await page.getByRole('link',{name:'Explore Services'}).count(),0);
+        console.log('KEYBOARD_MENU',JSON.stringify({colorScheme,skipLink:true,escape:true,focusReturned:true,slideSelection:true}));
       }
       await context.close();
     }));

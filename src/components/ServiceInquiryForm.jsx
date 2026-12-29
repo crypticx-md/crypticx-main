@@ -63,6 +63,7 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
           <input
             type="text"
             name="name"
+            autoComplete="name"
             required
             placeholder="Your name"
             className="w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 dark:border-white/10 dark:bg-slate-950/40 dark:text-white"
@@ -77,6 +78,7 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
           <input
             type="email"
             name="email"
+            autoComplete="email"
             required
             placeholder="you@company.com"
             className="w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-white/10 dark:bg-slate-950/40 dark:text-white"
@@ -91,6 +93,7 @@ function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
           <input
             type="tel"
             name="phone"
+            autoComplete="tel"
             required
             placeholder="+353 89 950 4694"
             className="w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 dark:border-white/10 dark:bg-slate-950/40 dark:text-white"

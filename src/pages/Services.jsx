@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaChartLine, FaRobot, FaShieldAlt, FaUsers } from 'react-icons/fa';
 import { bannerServices, services } from '../data/services';
@@ -6,17 +6,12 @@ import { bannerServices, services } from '../data/services';
 function Services() {
   const [currentBanner, setCurrentBanner] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentBanner((prev) => (prev + 1) % bannerServices.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="min-h-screen w-full text-slate-900 dark:text-slate-100">
       <div className="relative mb-12 h-[60vh] w-full overflow-hidden sm:h-[70vh]">
         {bannerServices.map((banner, index) => {
+          if (index !== currentBanner) return null;
           const BannerIcon = banner.icon;
 
           return (
@@ -35,9 +30,9 @@ function Services() {
                   <div className="mb-8 transform text-white transition-transform duration-300 hover:scale-110">
                     <BannerIcon className="text-6xl" />
                   </div>
-                  <h1 className="animate-fade-in mb-4 text-center text-4xl font-bold text-white md:text-5xl">
-                    {banner.title}
-                  </h1>
+                  <p className="animate-fade-in mb-4 text-center text-4xl font-bold text-white md:text-5xl">
+                  {banner.title}
+                </p>
                   <p className="animate-fade-in-delay mb-8 max-w-2xl text-center text-xl text-white/90 md:text-2xl">
                     {banner.bannerDescription}
                   </p>
@@ -52,9 +47,8 @@ function Services() {
             <button
               key={index}
               onClick={() => setCurrentBanner(index)}
-              className={`h-3 w-3 rounded-full transition-all duration-300 ${
-                index === currentBanner ? 'scale-125 bg-secondary' : 'bg-white bg-opacity-50'
-              }`}
+              className="carousel-dot"
+              aria-pressed={index === currentBanner}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}
@@ -86,9 +80,9 @@ function Services() {
                       <Icon className="text-5xl text-white" />
                     </div>
                   </div>
-                  <h3 className="mb-4 text-center text-2xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="mb-4 text-center text-2xl font-bold text-slate-900 dark:text-white">
                     {service.title}
-                  </h3>
+                  </h2>
                   <p className="mb-6 text-center text-gray-600 dark:text-gray-300">
                     {service.description}
                   </p>
@@ -100,7 +94,7 @@ function Services() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 text-center text-sm font-semibold text-cyan-600 transition group-hover:text-violet-600 dark:text-cyan-300 dark:group-hover:text-violet-300">
+                  <p className="mt-6 text-center text-sm font-semibold text-cyan-800 transition group-hover:text-violet-800 dark:text-cyan-300 dark:group-hover:text-violet-300">
                     Request this service →
                   </p>
                 </div>
@@ -173,7 +167,7 @@ function Services() {
           </p>
           <Link
             to={`/services/${services[0].slug}`}
-            className="inline-block rounded-full bg-secondary px-8 py-4 font-bold text-white transition-all duration-300 hover:scale-105 hover:bg-secondary-dark hover:shadow-lg"
+            className="inline-block rounded-full bg-cyan-800 px-8 py-4 font-bold text-white transition-all duration-300 hover:scale-105 hover:bg-secondary-dark hover:shadow-lg"
           >
             Get Started Now
           </Link>

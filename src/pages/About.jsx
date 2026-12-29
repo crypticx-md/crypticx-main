@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FaRocket, FaLightbulb, FaUsers, FaChartLine, FaAward, FaHandshake, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 export default function About() {
@@ -35,18 +35,13 @@ export default function About() {
 
   const [currentBanner, setCurrentBanner] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentBanner((prev) => (prev + 1) % banners.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [banners.length]);
 
   return (
     <div className="min-h-screen w-full text-slate-900 dark:text-slate-100">
+      <h1 className="sr-only">About CrypticX</h1>
       {/* Banner Slider */}
       <div className="relative h-[60vh] sm:h-[70vh] w-full overflow-hidden">
-        {banners.map((banner, index) => (
+        {banners.map((banner, index) => index === currentBanner ? (
           <div
             key={banner.id}
             className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
@@ -64,25 +59,20 @@ export default function About() {
                 <div className="transform hover:scale-110 transition-transform duration-300 mb-8">
                   {React.cloneElement(banner.icon, { className: 'text-6xl text-white' })}
                 </div>
-                <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center animate-fade-in text-white">
+                <p className="text-4xl md:text-5xl font-bold mb-4 text-center animate-fade-in text-white">
                   {banner.title}
-                </h1>
+                </p>
                 <p className="text-xl md:text-2xl mb-8 max-w-2xl text-center animate-fade-in-delay text-white/90">
                   {banner.description}
                 </p>
               </div>
             </div>
           </div>
-        ))}
+        ) : null)}
         {/* Auto-rotating indicators */}
         <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-20">
           {banners.map((_, index) => (
-            <span
-              key={index}
-              className={`block w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentBanner ? 'bg-white scale-125' : 'bg-white/30'
-              }`}
-            />
+            <button key={index} type="button" className="carousel-dot" onClick={() => setCurrentBanner(index)} aria-pressed={index === currentBanner} aria-label={`Go to slide ${index + 1}`} />
           ))}
         </div>
       </div>

@@ -28,7 +28,7 @@ function Contact() {
         <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           <div className="glass-panel space-y-6 p-8 md:p-10">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-600 dark:text-cyan-300">
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-800 dark:text-cyan-300">
                 Direct channels
               </p>
               <h2 className="mt-3 text-2xl font-bold text-slate-950 dark:text-white">
@@ -48,7 +48,7 @@ function Contact() {
                 <FaEnvelope />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   Email
                 </p>
                 <p className="font-medium text-slate-900 dark:text-white">
@@ -67,7 +67,7 @@ function Contact() {
                 <FaWhatsapp />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   WhatsApp
                 </p>
                 <p className="font-medium text-slate-900 dark:text-white">
@@ -86,7 +86,7 @@ function Contact() {
                 <FaTelegram />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   Telegram
                 </p>
                 <p className="font-medium text-slate-900 dark:text-white">
@@ -135,6 +135,7 @@ function Contact() {
                 <input
                   type="text"
                   name="name"
+                  autoComplete="name"
                   required
                   placeholder="Your name"
                   className="w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 dark:border-white/10 dark:bg-slate-950/40 dark:text-white"
@@ -149,6 +150,7 @@ function Contact() {
                 <input
                   type="email"
                   name="email"
+                  autoComplete="email"
                   required
                   placeholder="you@company.com"
                   className="w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-white/10 dark:bg-slate-950/40 dark:text-white"
@@ -163,6 +165,7 @@ function Contact() {
                 <input
                   type="tel"
                   name="phone"
+                  autoComplete="tel"
                   required
                   placeholder="+353 89 950 4694"
                   className="w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 dark:border-white/10 dark:bg-slate-950/40 dark:text-white"
@@ -195,7 +198,7 @@ function Contact() {
               <FaPaperPlane />
             </button>
 
-            <p className="relative mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+            <p className="relative mt-4 text-center text-xs text-slate-600 dark:text-slate-300 dark:text-slate-400">
               Your details and any attachment will be submitted to
               {' '}{CONTACT_EMAIL}.
             </p>

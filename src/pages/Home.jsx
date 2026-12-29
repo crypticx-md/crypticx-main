@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -77,12 +77,6 @@ function Home() {
 
   const [currentBanner, setCurrentBanner] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentBanner((prev) => (prev + 1) % banners.length);
-    }, 5500);
-    return () => clearInterval(interval);
-  }, [banners.length]);
 
   const divisions = [
     {
@@ -120,9 +114,10 @@ function Home() {
 
   return (
     <div className="w-full">
+      <h1 className="sr-only">CrypticX — technology, trading and education</h1>
       {/* Hero carousel */}
       <section className="relative h-[min(88vh,900px)] w-full overflow-hidden">
-        {banners.map((banner, index) => (
+        {banners.map((banner, index) => index === currentBanner ? (
           <div
             key={banner.id}
             className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${
@@ -153,13 +148,13 @@ function Home() {
                     className: 'text-4xl text-white md:text-5xl',
                   })}
                 </motion.div>
-                <motion.h1
+                <motion.h2
                   className="max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
                   {...fadeIn}
                   transition={{ delay: 0.05 }}
                 >
                   {banner.title}
-                </motion.h1>
+                </motion.h2>
                 <motion.p
                   className="mt-4 max-w-2xl text-lg text-slate-200 md:text-xl"
                   initial={false}
@@ -185,25 +180,22 @@ function Home() {
               </div>
             </div>
           </div>
-        ))}
+        ) : null)}
 
-        <div className="absolute bottom-8 left-0 right-0 z-20 flex justify-center gap-2">
+        <div className="absolute bottom-10 left-0 right-0 z-20 flex justify-center gap-2">
           {banners.map((_, index) => (
             <button
               key={index}
               type="button"
               onClick={() => setCurrentBanner(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === currentBanner
-                  ? 'w-8 bg-cyan-400'
-                  : 'w-2 bg-white/40 hover:bg-white/60'
-              }`}
+              className="carousel-dot"
+              aria-pressed={index === currentBanner}
               aria-label={`Slide ${index + 1}`}
             />
           ))}
         </div>
 
-        <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 animate-bounce text-white/50">
+        <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 animate-bounce text-white/50" aria-hidden="true">
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>

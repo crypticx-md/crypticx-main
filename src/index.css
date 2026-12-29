@@ -37,7 +37,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-800 to-violet-700 px-6 py-3 text-sm font-semibold text-white shadow-lg
       transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-md active:scale-[0.98];
   }
 
@@ -53,4 +53,28 @@
   .section-eyebrow {
     @apply mb-3 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300;
   }
+}
+
+/* High-contrast keyboard focus and reduced-motion support. */
+.skip-link {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100;
+  transform: translateY(-200%); padding: 0.75rem 1rem; border-radius: 0.5rem;
+  background: #0f172a; color: #fff; font-weight: 600;
+}
+.skip-link:focus { transform: translateY(0); }
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid #0e7490 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.dark :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline-color: #67e8f9 !important;
+  box-shadow: 0 0 0 2px #0f172a;
+}
+#main-content { scroll-margin-top: 6rem; }
+.carousel-dot { display: inline-flex; height: 28px; width: 28px; align-items: center; justify-content: center; border-radius: 9999px; }
+.carousel-dot::before { content: ''; width: 10px; height: 10px; border-radius: 9999px; background: #a4aab7; }
+.carousel-dot[aria-pressed="true"]::before { background: #67e8f9; box-shadow: 0 0 0 2px #fff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

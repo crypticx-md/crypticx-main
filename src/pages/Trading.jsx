@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FaChartLine, FaShieldAlt, FaRobot, FaUsers, FaGlobe, FaChartBar, FaBuilding, FaNewspaper, FaBell, FaWhatsapp, FaTelegram } from 'react-icons/fa';
 import ContactButtons from '../components/ContactButtons';
 
@@ -46,18 +46,12 @@ function Trading() {
 
   const [currentBanner, setCurrentBanner] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentBanner((prev) => (prev + 1) % banners.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [banners.length]);
 
   return (
     <div className="min-h-screen w-full text-slate-900 dark:text-slate-100">
       {/* Banner Slider */}
       <div className="relative h-[60vh] sm:h-[70vh] w-full overflow-hidden mb-12">
-        {banners.map((banner, index) => (
+        {banners.map((banner, index) => index === currentBanner ? (
           <div
             key={banner.id}
             className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
@@ -72,25 +66,24 @@ function Trading() {
               ></div>
               {/* Content */}
               <div className="relative z-10 h-full flex flex-col items-center justify-center text-white px-4">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center text-white">
+                <p className="text-4xl md:text-5xl font-bold mb-4 text-center text-white">
                   {banner.title}
-                </h1>
+                </p>
                 <p className="text-xl md:text-2xl mb-8 max-w-2xl text-center text-white/90">
                   {banner.description}
                 </p>
               </div>
             </div>
           </div>
-        ))}
+        ) : null)}
         {/* Indicators */}
         <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-20">
           {banners.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentBanner(index)}
-              className={`w-3 h-3 rounded-full ${
-                index === currentBanner ? 'bg-secondary' : 'bg-white bg-opacity-50'
-              }`}
+              className="carousel-dot"
+              aria-pressed={index === currentBanner}
               aria-label={`Go to slide ${index + 1}`}
             ></button>
           ))}
@@ -116,7 +109,7 @@ function Trading() {
                 <FaChartLine className="text-5xl text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">Technical Analysis</h3>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">Technical Analysis</h2>
             <p className="text-gray-600 dark:text-gray-300 text-center mb-6">Advanced charting tools and indicators for precise market analysis.</p>
             <ul className="space-y-3 text-gray-600 dark:text-gray-300">
               <li className="flex items-center space-x-2">
@@ -140,7 +133,7 @@ function Trading() {
                 <FaRobot className="text-5xl text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">Automated Trading</h3>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">Automated Trading</h2>
             <p className="text-gray-600 dark:text-gray-300 text-center mb-6">Algorithmic trading solutions for 24/7 market opportunities.</p>
             <ul className="space-y-3 text-gray-600 dark:text-gray-300">
               <li className="flex items-center space-x-2">
@@ -164,7 +157,7 @@ function Trading() {
                 <FaShieldAlt className="text-5xl text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">Risk Management</h3>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">Risk Management</h2>
             <p className="text-gray-600 dark:text-gray-300 text-center mb-6">Protect your capital with our comprehensive risk management tools.</p>
             <ul className="space-y-3 text-gray-600 dark:text-gray-300">
               <li className="flex items-center space-x-2">
@@ -189,7 +182,7 @@ function Trading() {
                 <FaBuilding className="text-4xl text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-[#1F3B73] dark:text-white mb-4 text-center">Brokerage Trading</h3>
+            <h2 className="text-2xl font-bold text-[#1F3B73] dark:text-white mb-4 text-center">Brokerage Trading</h2>
             <p className="text-[#4B5563] dark:text-white text-center mb-6">Professional brokerage services with competitive rates.</p>
             <ul className="space-y-3 text-[#4B5563] dark:text-white">
               <li className="flex items-center space-x-2">
@@ -214,7 +207,7 @@ function Trading() {
                 <FaNewspaper className="text-4xl text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-[#1F3B73] dark:text-white mb-4 text-center">Fundamental Analysis</h3>
+            <h2 className="text-2xl font-bold text-[#1F3B73] dark:text-white mb-4 text-center">Fundamental Analysis</h2>
             <p className="text-[#4B5563] dark:text-white text-center mb-6">In-depth analysis of market fundamentals and trends.</p>
             <ul className="space-y-3 text-[#4B5563] dark:text-white">
               <li className="flex items-center space-x-2">
@@ -239,7 +232,7 @@ function Trading() {
                 <FaBell className="text-4xl text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold text-[#1F3B73] dark:text-white mb-4 text-center">Signal Group</h3>
+            <h2 className="text-2xl font-bold text-[#1F3B73] dark:text-white mb-4 text-center">Signal Group</h2>
             <p className="text-[#4B5563] dark:text-white text-center mb-6">Join our premium trading signals group for daily insights.</p>
             <ul className="space-y-3 text-[#4B5563] dark:text-white">
               <li className="flex items-center space-x-2">

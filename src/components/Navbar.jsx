@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,6 +16,18 @@ const navItems = [
 export default function Navbar() {
   const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [isMenuOpen]);
   const [scrolled, setScrolled] = useState(false);
   const { isDarkMode, toggleTheme } = useTheme();
 
@@ -58,7 +70,7 @@ export default function Navbar() {
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/30 to-violet-500/30 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" />
             <img
               src="/blackLogo.png"
-              alt="CrypticX"
+              alt=""
               className={`relative h-14 w-14 object-contain md:h-16 md:w-16 ${scrolled ? 'md:h-14 md:w-14' : ''}`}
             />
           </div>
@@ -69,7 +81,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-1 md:flex">
           {navItems.map(({ to, label }) => (
-            <Link key={to} to={to} className={linkClass(to)}>
+            <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} className={linkClass(to)}>
               {label}
             </Link>
           ))}
@@ -79,7 +91,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-700 shadow-sm transition-all hover:scale-105 hover:shadow-md dark:border-white/10 dark:bg-slate-900/80 dark:text-amber-200"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-700 shadow-sm transition-all hover:scale-105 hover:shadow-md dark:border-white/10 dark:bg-slate-900/80 dark:text-amber-200"
             aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
             {isDarkMode ? (
@@ -91,9 +103,11 @@ export default function Navbar() {
 
           <button
             type="button"
+            ref={menuButtonRef}
             onClick={() => setIsMenuOpen((o) => !o)}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white/90 text-slate-700 md:hidden dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
             aria-expanded={isMenuOpen}
+            aria-controls={isMenuOpen ? "mobile-navigation" : undefined}
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
@@ -104,6 +118,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -115,6 +130,7 @@ export default function Navbar() {
                 <Link
                   key={to}
                   to={to}
+                  aria-current={pathname === to ? "page" : undefined}
                   className={`rounded-xl px-4 py-3 text-base font-medium ${
                     pathname === to
                       ? 'bg-gradient-to-r from-cyan-500/15 to-violet-600/15 text-cyan-700 dark:text-cyan-200'

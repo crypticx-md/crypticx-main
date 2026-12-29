@@ -27,8 +27,9 @@ function App({ RouterComponent = Router, routerProps = {} } = {}) {
             <div className="absolute -right-24 top-1/3 h-[380px] w-[380px] rounded-full bg-violet-600/20 blur-[100px] dark:bg-violet-500/12" />
             <div className="absolute bottom-0 left-1/3 h-[300px] w-[300px] rounded-full bg-blue-600/15 blur-[90px] dark:bg-blue-500/10" />
           </div>
+          <a href="#main-content" className="skip-link">Skip to main content</a>
           <Navbar />
-          <main className="relative flex-grow">
+          <main id="main-content" tabIndex={-1} className="relative flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />

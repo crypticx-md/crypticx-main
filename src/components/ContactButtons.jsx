@@ -76,13 +76,15 @@ function ContactButtons() {
     <div className="flex gap-6 items-center justify-center contact-buttons">
       {/* WhatsApp Button */}
       <div className="relative">
-        <div 
+        <button type="button"
           onClick={() => toggleDropdown('whatsapp')}
+          aria-expanded={isOpen.whatsapp}
+          aria-label="Contact on WhatsApp"
           className="text-green-500 hover:text-green-600 text-4xl transition-all duration-300 transform hover:scale-110 inline-block cursor-pointer"
           title="Contact on WhatsApp"
         >
-          <FaWhatsapp />
-        </div>
+          <FaWhatsapp aria-hidden="true" />
+        </button>
         {isOpen.whatsapp && renderWhatsAppDropdown()}
       </div>
 
@@ -93,7 +95,7 @@ function ContactButtons() {
         rel="noopener noreferrer"
         className="text-blue-500 hover:text-blue-600 text-4xl transition-all duration-300 transform hover:scale-110 inline-block"
         title="Contact on Telegram"
-        onClick={handleTelegramClick}
+        aria-label="Contact on Telegram"
       >
         <FaTelegram />
       </a>
